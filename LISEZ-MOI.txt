@@ -1,0 +1,1 @@
+Tennis Circuit V6 : menu plus soigné et épuré, avec cartes plus légères, typographie hiérarchisée, commandes compactes et sélection plus lisible. Fonctionnalités V5 conservées. Pour mise à jour, remplacer les fichiers sur l’hébergement HTTPS et recharger l’application.

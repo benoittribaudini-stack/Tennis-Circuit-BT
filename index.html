@@ -1,0 +1,84 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a2b"><meta name="apple-mobile-web-app-capable" content="yes"><title>Tennis Circuit</title><link rel="manifest" href="manifest.json"><style>
+:root{--n:#0a2031;--n2:#17384b;--g:#c8e600;--bg:#f4f6f7;--card:#fff;--mut:#78858d;--line:#e6ebed;--soft:#f0f4eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--n);-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:auto;padding:16px 14px 28px}
+.hero{background:linear-gradient(125deg,var(--n),var(--n2));color:#fff;padding:24px 23px 21px;border-radius:20px;box-shadow:0 7px 20px #0a203114}
+.hero h1{margin:0;font-size:27px;font-weight:950;letter-spacing:-.7px;font-style:italic}
+.hero b{color:var(--g)}
+.hero p{font-size:12px;color:#d9e2e7;margin:11px 0 0;line-height:1.45}
+.panel{background:var(--card);border-radius:16px;padding:15px 16px;margin:11px 0;border:1px solid var(--line);box-shadow:0 2px 8px #0a203108}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel b{font-size:14px}
+.muted{color:var(--mut);font-size:11px;line-height:1.35}
+.step{display:flex;align-items:center;gap:10px}
+.step button,.ctrl button{border:0;background:#f0f3f4;color:var(--n);border-radius:10px;width:32px;height:32px;padding:0;font-size:18px;font-weight:600}
+.step b{min-width:12px;text-align:center;font-size:15px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.level{border:1px solid var(--line);border-radius:12px;padding:10px 3px;background:#fafbfb;color:var(--n);transition:background .15s,border .15s}
+.level.active{border:1.5px solid #b9d800;background:#f7fadf;box-shadow:inset 0 0 0 1px #dce99a}
+.level b,.level span,.level small{display:block}
+.level b{font-size:17px;margin-bottom:2px}
+.level span{font-size:11px;font-weight:800}
+.level small{font-size:10px;color:var(--mut);margin-top:3px}
+.label{font-size:10px;font-weight:900;letter-spacing:1.15px;color:#77848b;margin:18px 4px 9px}
+#count{color:#64727a}
+.ex{background:var(--card);border-radius:16px;padding:13px 14px;margin:9px 0;border:1px solid var(--line);box-shadow:0 2px 8px #0a203108}
+.exhead{display:flex;align-items:center;gap:11px;min-height:43px}
+.check{font-size:0;color:transparent;background:#fff;border:1.5px solid #c5ced2;border-radius:7px;width:25px;height:25px;flex-shrink:0;padding:0;display:grid;place-items:center}
+.check.selected{background:var(--g);border-color:var(--g)}.check.selected:after{border-left-color:var(--n);border-bottom-color:var(--n)}.check:after{content:"";width:11px;height:6px;border-left:2px solid transparent;border-bottom:2px solid transparent;transform:rotate(-45deg) translate(1px,-1px)}
+.exhead:has(.check:not(:empty)) .check{color:var(--n)}
+.exhead .check{position:relative}.exhead .check:has(+ .icon){ }
+.exhead .icon{background:var(--soft);color:var(--n);width:38px;height:38px;display:grid;place-items:center;border-radius:11px;font-size:17px;font-weight:800;flex-shrink:0}
+.name{font-weight:850;font-size:14px;letter-spacing:-.15px;line-height:1.2}
+.exhead .muted{margin-top:3px;font-size:10.5px}
+.config{display:flex;border-top:1px solid #edf0f1;margin-top:11px;padding-top:10px}
+.ctrl{flex:1;text-align:center;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}
+.ctrl+.ctrl{border-left:1px solid var(--line)}
+.ctrl small{display:block;width:100%;font-size:9px;font-weight:900;letter-spacing:.55px;color:#849097;margin-bottom:0}
+.ctrl strong{display:inline-block;min-width:35px;font-size:14px;font-weight:850;font-variant-numeric:tabular-nums}
+.ctrl button{width:29px;height:29px;font-size:17px}
+.primary{width:100%;padding:17px;border:0;border-radius:13px;background:var(--n);color:white;font-size:13px;letter-spacing:.55px;font-weight:900;margin:12px 0;box-shadow:0 4px 0 #03101a}
+.primary:disabled{opacity:.4}
+.estimate{background:#edf3e7;padding:13px 15px;border-radius:14px;border:1px solid #e0e9d4;font-size:14px}
+.estimate b{font-size:13px}
+.estimate .muted{margin-left:4px}
+.hidden{display:none!important}
+.work{position:fixed;inset:0;background:var(--n);color:white;padding:calc(env(safe-area-inset-top) + 18px) 15px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column}
+.worktop{display:flex;justify-content:space-between;font-size:13px}
+.lime{color:var(--g)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,240px);gap:18px;align-items:center;flex:1;min-height:0}
+.center{text-align:center}.phase{color:var(--g);font-size:12px;font-weight:900;letter-spacing:2px}
+.wname{font-size:clamp(25px,7vw,37px);font-weight:950;margin:16px 0}.detail{color:#c8d4da}
+.clock{font-size:clamp(65px,18vw,88px);font-weight:950;margin:20px 0;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#ffffff25;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--g);width:0}
+.timeline{border-left:1px solid #ffffff30;padding-left:12px;max-height:70vh;overflow:auto;min-width:0}
+.item{font-size:14px;color:#b8c6ce;padding:11px 8px;border-radius:8px;display:flex;gap:5px;align-items:center}
+.item:before{content:"";width:7px;height:7px;border-radius:50%;background:#687b86;flex-shrink:0}
+.item.current{background:#ffffff18;color:white;font-weight:900;border-radius:8px}.item.current:before{background:var(--g)}.item.done{color:var(--g)}
+.foot{display:flex;gap:10px}.foot button{flex:1;padding:16px;border-radius:12px;background:transparent;color:white;border:1px solid #ffffff66;font-weight:bold}.foot .next{background:var(--g);color:var(--n);border:0}
+@media(max-width:600px){.layout{grid-template-columns:minmax(0,1fr) 118px;gap:8px}.timeline{padding-left:6px}.item{font-size:11px;padding:9px 3px;line-height:1.2}.wname{font-size:25px}.clock{font-size:60px}}
+</style></head><body><main class="wrap" id="setup"><header class="hero"><h1>TENNIS <b>CIRCUIT</b></h1><p>Choisis ton intensité. Le chrono enchaîne tes exercices et tes pauses.</p></header>
+<section class="panel row"><div><b>Nombre de tours</b><div class="muted">Le circuit complet sera répété</div></div><div class="step"><button id="rm">−</button> <b id="rounds">1</b> <button id="rp">+</button></div></section>
+<section class="panel"><b>Niveau d’intensité</b><div class="muted">Les répétitions et durées sont ajustées automatiquement.</div><div class="levels"><button class="level" data-l="1"><b>1</b><span>Débutant</span><small>× 0,5</small></button><button class="level active" data-l="2"><b>2</b><span>Standard</span><small>× 1</small></button><button class="level" data-l="3"><b>3</b><span>Intense</span><small>× 1,5</small></button></div></section>
+<div class="label row"><span>MES EXERCICES</span><span id="count"></span></div><div id="list"></div><div class="estimate">⏱️ &nbsp; <b>Durée estimée</b> <span id="estimate" class="muted"></span></div><button id="start" class="primary">▶ &nbsp; DÉMARRER LE CIRCUIT</button><p class="muted" style="text-align:center">Compte à rebours de 3 secondes au lancement.</p></main>
+<section id="work" class="work hidden"><div class="worktop"><button id="quit" style="background:none;border:0;color:white">‹ Quitter</button><b class="lime" id="roundlabel"></b></div><div class="layout"><div class="center"><div id="phase" class="phase"></div><div id="wname" class="wname"></div><div id="detail" class="detail"></div><div id="clock" class="clock"></div><div class="bar"><span id="fill"></span></div><div id="progress" class="muted" style="margin-top:14px"></div></div><aside id="timeline" class="timeline"></aside></div><div class="foot"><button id="pause">Ⅱ Pause</button><button id="skip" class="next">Passer ›</button></div></section>
+<script>
+const E=[
+['Planche','▰',1,60,10,'Corps aligné, abdos contractés'],['Exercice dos — bird-dog','↗',0,12,10,'À quatre pattes, bras et jambe opposés'],['Pompes','⇧',0,8,10,'Corps gainé, coudes contrôlés'],['Abdos classiques','⌁',0,20,10,'Remonte sans tirer sur la nuque'],['Abdos obliques','⤿',0,20,10,'Rotation contrôlée du buste'],['Chaise contre un mur','▥',1,60,10,'Dos au mur, amplitude confortable'],['Squat','↕',0,15,10,'Pieds largeur des épaules, genoux dans l’axe'],['Fente avant','↘',0,20,10,'Grand pas, buste droit, contrôle la descente'],['Ischios sur canapé — pont fessier','⌂',0,12,10,'Talons posés, monte le bassin sans cambrer'],['Jumping jacks','✳',0,30,10,'Réceptions légères, rythme régulier'],['Burpees','⚡',0,8,10,'Adapte la vitesse et l’amplitude']];
+let ex=E.map((a,i)=>({name:a[0],icon:a[1],timed:!!a[2],base:a[3],rest:10,sub:a[5],selected:true})),level=2,rounds=1,idx=0,round=1,left=3,len=3,isRest=false,countdown=true,paused=false,done=false,timer=null;
+const $=x=>document.getElementById(x), chosen=()=>ex.filter(x=>x.selected), mult=()=>level===1?.5:level===3?1.5:1, amount=x=>Math.max(x.timed?5:1,Math.round(x.base*mult())), duration=x=>x.timed?amount(x):Math.max(5,amount(x)*3), fmt=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+function render(){ $('rounds').textContent=rounds;$('count').textContent=chosen().length+' SÉLECTIONNÉS';$('list').innerHTML='';ex.forEach((x,i)=>{let d=document.createElement('article');d.className='ex';d.innerHTML=`<div class="exhead"><button class="check">${x.selected?'☑':'□'}</button><span class="icon">${x.icon}</span><div><div class="name">${x.name}</div><div class="muted">${x.sub}</div></div></div>${x.selected?`<div class="config"><div class="ctrl"><small>${x.timed?'DURÉE':'RÉPÉTITIONS'}</small><button data-a="−">−</button><strong>${amount(x)}${x.timed?'s':''}</strong><button data-a="+">+</button></div><div class="ctrl"><small>REPOS APRÈS</small><button data-r="−">−</button><strong>10s</strong><button data-r="+">+</button></div></div>`:''}`;d.querySelector('.check').classList.toggle('selected',x.selected);d.querySelector('.check').onclick=()=>{x.selected=!x.selected;render()};let a=d.querySelectorAll('[data-a]');a.forEach(b=>b.onclick=()=>{x.base=Math.max(x.timed?5:1,x.base+(b.dataset.a==='+'? (x.timed?5:1):-(x.timed?5:1)));render()});d.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{x.rest=10;render()});$('list').append(d)});let sec=chosen().reduce((s,x)=>s+duration(x)+10,0)*rounds;$('estimate').textContent=`Environ ${Math.max(1,Math.round(sec/60))} min • ${rounds} tour(s)`;$('start').disabled=!chosen().length}
+document.querySelectorAll('.level').forEach(b=>b.onclick=()=>{level=+b.dataset.l;document.querySelectorAll('.level').forEach(c=>c.classList.toggle('active',c===b));render()});
+$('rm').onclick=()=>{rounds=Math.max(1,rounds-1);render()};$('rp').onclick=()=>{rounds=Math.min(10,rounds+1);render()};
+function timeline(){let l=chosen();$('timeline').innerHTML='';l.forEach((x,i)=>{let d=document.createElement('div');d.className='item '+(i===idx&&!done?'current':i<idx||done?'done':'');d.textContent=(i===idx&&!done?'▶  ':'')+x.name;$('timeline').append(d)})}
+function paint(){timeline();$('roundlabel').textContent=`TOUR ${round}/${rounds}`;if(done){$('phase').textContent='BRAVO !';$('wname').textContent='SÉANCE TERMINÉE';$('detail').textContent='Hydrate-toi et récupère.';$('clock').textContent='✓';$('progress').textContent='Tous les tours terminés';$('pause').classList.add('hidden');$('skip').textContent='Fermer';return}$('pause').classList.remove('hidden');$('skip').textContent='Passer ›';if(countdown){$('phase').textContent='PRÉPARE-TOI';$('wname').textContent='DÉPART IMMINENT';$('detail').textContent='Le circuit commence dans';$('clock').textContent=left;$('progress').textContent='Compte à rebours';$('fill').style.width=((3-left)/3*100)+'%';return}let x=chosen()[idx];$('phase').textContent=isRest?'RÉCUPÉRATION':'À TOI DE JOUER';$('wname').textContent=isRest?'Prépare-toi pour la suite':x.name;$('detail').textContent=isRest?'Prochain exercice dans':x.timed?'Tiens la position':amount(x)+' répétitions';$('clock').textContent=fmt(left);$('progress').textContent=`Exercice ${idx+1} sur ${chosen().length}`;$('fill').style.width=((1-left/Math.max(1,len))*100)+'%'}
+function beep(){try{let c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.12)}catch(e){}}
+function next(){if(done){close();return}if(countdown){countdown=false;left=duration(chosen()[0]);len=left}else if(!isRest&&chosen()[idx].rest){isRest=true;left=10;len=10}else{isRest=false;if(idx+1<chosen().length)idx++;else if(round<rounds){round++;idx=0}else{done=true;clearInterval(timer);paint();return}left=duration(chosen()[idx]);len=left}paint();run()}
+function tick(){if(paused||done)return;if(left>1){left--;paint()}else{beep();next()}}
+function run(){clearInterval(timer);if(!paused&&!done)timer=setInterval(tick,1000)}
+function start(){if(!chosen().length)return;idx=0;round=1;isRest=false;countdown=true;paused=false;done=false;left=3;len=3;$('setup').classList.add('hidden');$('work').classList.remove('hidden');paint();run()}
+function close(){clearInterval(timer);$('work').classList.add('hidden');$('setup').classList.remove('hidden')}
+$('start').onclick=start;$('quit').onclick=close;$('skip').onclick=next;$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ Reprendre':'Ⅱ Pause';if(paused)clearInterval(timer);else run()};
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
