@@ -77,11 +77,41 @@ document.querySelectorAll('.level').forEach(b=>b.onclick=()=>{level=+b.dataset.l
 $('rm').onclick=()=>{rounds=Math.max(1,rounds-1);render()};$('rp').onclick=()=>{rounds=Math.min(10,rounds+1);render()};
 function timeline(){let l=chosen();$('timeline').innerHTML='';l.forEach((x,i)=>{let d=document.createElement('div');d.className='item '+(i===idx&&!done?'current':i<idx||done?'done':'');d.textContent=(i===idx&&!done?'▶  ':'')+x.name;$('timeline').append(d)})}
 function paint(){timeline();const visual=chosen()[isRest?Math.min(idx+1,chosen().length-1):Math.min(idx,chosen().length-1)];$('exercisePhoto').src='assets/'+visual.photo+'.webp';$('exercisePhoto').alt='Démonstration : '+visual.name;$('exerciseDescription').textContent=visual.sub;$('roundlabel').textContent=`TOUR ${round}/${rounds}`;if(done){$('phase').textContent='BRAVO !';$('wname').textContent='SÉANCE TERMINÉE';$('detail').textContent='Hydrate-toi et récupère.';$('clock').textContent='✓';$('progress').textContent='Tous les tours terminés';$('pause').classList.add('hidden');$('skip').textContent='Fermer';return}$('pause').classList.remove('hidden');$('skip').textContent='Passer ›';if(countdown){$('phase').textContent='PRÉPARE-TOI';$('wname').textContent='DÉPART IMMINENT';$('detail').textContent='Le circuit commence dans';$('clock').textContent=left;$('progress').textContent='Compte à rebours';$('fill').style.width=((3-left)/3*100)+'%';return}let x=chosen()[idx];$('phase').textContent=isRest?'RÉCUPÉRATION':'À TOI DE JOUER';$('wname').textContent=isRest?'Prépare-toi pour la suite':x.name;$('detail').textContent=isRest?'Prochain exercice dans':x.timed?'Tiens la position':amount(x)+' répétitions';$('clock').textContent=fmt(left);$('progress').textContent=`Exercice ${idx+1} sur ${chosen().length}`;$('fill').style.width=((1-left/Math.max(1,len))*100)+'%'}
-function beep(){try{let c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.12)}catch(e){}}
-function next(){if(done){close();return}if(countdown){countdown=false;left=duration(chosen()[0]);len=left}else if(!isRest&&chosen()[idx].rest){isRest=true;left=10;len=10}else{isRest=false;if(idx+1<chosen().length)idx++;else if(round<rounds){round++;idx=0}else{done=true;clearInterval(timer);paint();return}left=duration(chosen()[idx]);len=left}paint();run()}
-function tick(){if(paused||done)return;if(left>1){left--;paint()}else{beep();next()}}
+let audioCtx=null;
+function unlockAudio(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audioCtx)audioCtx=new AC();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+ }catch(e){}
+}
+function beep(freq=880,duration=.16){
+ try{
+  if(!audioCtx)unlockAudio();
+  if(!audioCtx)return;
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.18,audioCtx.currentTime+.015);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+duration+.02);
+ }catch(e){}
+}
+
+function soundExerciseStart(){
+ beep(660,.12);
+ setTimeout(()=>beep(880,.18),130);
+}
+function soundExerciseEnd(){
+ beep(440,.28);
+}
+function next(){if(done){close();return}if(countdown){countdown=false;soundExerciseStart();left=duration(chosen()[0]);len=left}else if(!isRest&&chosen()[idx].rest){soundExerciseEnd();isRest=true;left=10;len=10}else{if(isRest)soundExerciseStart();isRest=false;if(idx+1<chosen().length)idx++;else if(round<rounds){round++;idx=0}else{soundExerciseEnd();done=true;clearInterval(timer);paint();return}left=duration(chosen()[idx]);len=left}paint();run()}
+function tick(){if(paused||done)return;if(left>1){left--;if(countdown)beep(760,.09);paint()}else{next()}}
 function run(){clearInterval(timer);if(!paused&&!done)timer=setInterval(tick,1000)}
-function start(){if(!chosen().length)return;idx=0;round=1;isRest=false;countdown=true;paused=false;done=false;left=3;len=3;$('setup').classList.add('hidden');$('work').classList.remove('hidden');paint();run()}
+function start(){if(!chosen().length)return;unlockAudio();beep(660,.1);idx=0;round=1;isRest=false;countdown=true;paused=false;done=false;left=3;len=3;$('setup').classList.add('hidden');$('work').classList.remove('hidden');paint();run()}
 function close(){clearInterval(timer);$('work').classList.add('hidden');$('setup').classList.remove('hidden')}
 $('start').onclick=start;$('quit').onclick=close;$('skip').onclick=next;$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ Reprendre':'Ⅱ Pause';if(paused)clearInterval(timer);else run()};
 render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
